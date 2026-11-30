@@ -1,0 +1,206 @@
+# Cấu hình trang soạn bài Pages CMS (app.pagescms.org)
+media:
+  input: src/images
+  output: /images
+
+content:
+  - name: bai-viet
+    label: Bài viết
+    type: collection
+    path: src/noi-dung/bai-viet
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Tiêu đề bài (nên chứa từ khóa, ví dụ "giá đất Long Thành")
+        type: string
+        required: true
+      - name: description
+        label: Mô tả ngắn hiện trên Google (khoảng 150 ký tự)
+        type: text
+        required: true
+      - name: date
+        label: Ngày đăng
+        type: date
+        required: true
+      - name: slug
+        label: Đường dẫn (không dấu, nối bằng gạch ngang, ví dụ gia-dat-loc-an). Để trống thì tự tạo từ tiêu đề
+        type: string
+      - name: chuDe
+        label: Chủ đề nhỏ phía trên tiêu đề (ví dụ "Giá đất · Long Thành")
+        type: string
+      - name: sapo
+        label: Đoạn mở đầu (in nghiêng, to hơn)
+        type: text
+      - name: image
+        label: Ảnh đại diện
+        type: image
+      - name: imageAlt
+        label: Mô tả ảnh cho Google (nên chứa từ khóa)
+        type: string
+      - name: imageCaption
+        label: Chú thích dưới ảnh (ghi nguồn ảnh)
+        type: string
+      - name: body
+        label: Nội dung bài
+        type: rich-text
+      - name: gocNhin
+        label: Góc nhìn của mình (ô nổi bật cuối bài)
+        type: text
+      - name: faq
+        label: Câu hỏi thường gặp
+        type: object
+        list: true
+        fields:
+          - name: q
+            label: Câu hỏi
+            type: string
+          - name: a
+            label: Trả lời
+            type: text
+      - name: ctaTitle
+        label: Tiêu đề ô kêu gọi liên hệ cuối bài
+        type: string
+      - name: nguon
+        label: Nguồn tham khảo
+        type: string
+      - name: updated
+        label: Ngày cập nhật lại (nếu sửa bài cũ)
+        type: date
+      - name: draft
+        label: Bản nháp (chưa đăng)
+        type: boolean
+        default: false
+
+  - name: du-an
+    label: Dự án đang bán
+    type: file
+    path: src/_data/duan.json
+    format: json
+    fields:
+      - name: items
+        label: Danh sách sản phẩm
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Tên sản phẩm, type: string, required: true }
+          - name: type
+            label: Nhóm (dùng cho nút lọc)
+            type: select
+            options:
+              values: ["Dự án", "Đất dân", "Nhà phố", "Đầu tư công"]
+          - { name: area, label: Khu vực / vị trí, type: string }
+          - { name: product, label: Sản phẩm (loại, diện tích), type: string }
+          - { name: dev, label: Chủ đầu tư, type: string }
+          - { name: progress, label: Tiến độ, type: text }
+          - { name: price, label: Giá tham khảo, type: string }
+          - { name: legal, label: Pháp lý, type: string }
+          - name: mark
+            label: Đánh giá
+            type: select
+            options:
+              values: ["Phù hợp", "Cần thẩm định", "Thận trọng"]
+          - { name: view, label: Nhận định của mình, type: text }
+          - name: photos
+            label: Ảnh (có thể chọn nhiều)
+            type: image
+            options:
+              multiple: true
+          - { name: credit, label: Nguồn ảnh, type: string }
+
+  - name: quy-dat
+    label: Quỹ đất làm dự án
+    type: file
+    path: src/_data/quydat.json
+    format: json
+    fields:
+      - name: items
+        label: Danh sách quỹ đất
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Tên quỹ đất, type: string, required: true }
+          - name: area
+            label: Khu vực (dùng cho nút lọc)
+            type: select
+            options:
+              values: ["Long Thành", "Nhơn Trạch"]
+          - { name: size, label: Diện tích, type: string }
+          - { name: access, label: Vị trí, type: string }
+          - { name: seg, label: Chức năng, type: string }
+          - { name: legal, label: Tình trạng, type: string }
+          - { name: value, label: Giá trị, type: string }
+          - name: mark
+            label: Nhãn trạng thái
+            type: select
+            options:
+              values: ["Lấy ý kiến cộng đồng", "Đấu giá", "Xin chủ trương"]
+          - { name: view, label: Nhận định của mình, type: text }
+          - name: photos
+            label: Ảnh / sơ đồ
+            type: image
+            options:
+              multiple: true
+          - name: video
+            label: Video (mp4)
+            type: file
+          - name: poster
+            label: Ảnh bìa video
+            type: image
+          - { name: credit, label: Nguồn ảnh / video, type: string }
+
+  - name: ha-tang
+    label: Hạ tầng
+    type: file
+    path: src/_data/hatang.json
+    format: json
+    fields:
+      - name: items
+        label: Danh sách hạng mục
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Tên hạng mục, type: string, required: true }
+          - { name: group, label: Nhóm (Cao tốc, Vành đai…), type: string }
+          - name: status
+            label: Trạng thái
+            type: select
+            options:
+              values:
+                - { value: run, label: "Đang khai thác" }
+                - { value: build, label: "Đang xây dựng" }
+                - { value: plan, label: "Quy hoạch / đề xuất" }
+          - { name: meta, label: Mô tả, type: text }
+          - { name: view, label: Nhận định của mình, type: text }
+          - { name: date, label: Nguồn và ngày, type: string }
+          - { name: url, label: Link nguồn, type: string }
+          - { name: photo, label: Ảnh thực tế, type: image }
+          - { name: credit, label: Nguồn ảnh, type: string }
+
+  - name: thong-tin
+    label: Thông tin cá nhân
+    type: file
+    path: src/_data/site.json
+    format: json
+    fields:
+      - { name: fullName, label: Họ tên, type: string }
+      - { name: brandName, label: Tên hiển thị trên thanh menu, type: string }
+      - { name: short, label: Chữ viết tắt (logo), type: string }
+      - { name: initials, label: Chữ trong ảnh đại diện tròn, type: string }
+      - { name: role, label: Chức danh, type: string }
+      - { name: license, label: Chứng chỉ môi giới, type: string }
+      - { name: phone, label: Số điện thoại hiển thị, type: string }
+      - { name: zalo, label: Số Zalo (viết liền, ví dụ 0961397104), type: string }
+      - { name: email, label: Email, type: string }
+      - { name: statYears, label: "Số năm kinh nghiệm (để trống để ẩn)", type: string }
+      - { name: statProjects, label: "Số dự án đã khảo sát (để trống để ẩn)", type: string }
+      - { name: statClients, label: "Số khách đã tư vấn (để trống để ẩn)", type: string }
+      - { name: statDecline, label: "Tỷ lệ hồ sơ khuyên không mua (để trống để ẩn)", type: string }
+      - { name: domain, label: Tên miền, type: string }
+
