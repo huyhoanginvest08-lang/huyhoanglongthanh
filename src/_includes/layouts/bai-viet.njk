@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+{% include "partials/head.njk" %}
+{%- set canon = page.url | cleanUrl | abs %}
+{%- set ogImg = (image | src | abs) if image else "https://huyhoanglongthanh.com/images/an-thuan-1.jpg" %}
+<title>{{ seoTitle or title }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ canon }}">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ canon }}">
+<meta property="og:image" content="{{ ogImg }}">
+<link rel="stylesheet" href="/assets/article.css">
+{%- set ld = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": title,
+  "description": description,
+  "datePublished": page.date | isoDate,
+  "dateModified": (updated or page.date) | isoDate,
+  "inLanguage": "vi",
+  "image": ogImg,
+  "author": { "@type": "Person", "name": site.fullName, "url": "https://huyhoanglongthanh.com/" },
+  "mainEntityOfPage": canon
+} %}
+<script type="application/ld+json">{{ ld | jsonScript | safe }}</script>
+{%- if faq and faq.length %}
+{%- set qs = [] %}
+{%- for f in faq %}{% set qs = (qs.push({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }), qs) %}{% endfor %}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": qs } | jsonScript | safe }}</script>
+{%- endif %}
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/"><span>{{ site.short }}</span> · {{ site.fullName }}</a><a class="back" href="/bai-viet/">Tất cả bài viết</a></div></header>
+
+<main class="wrap article">
+  <nav class="crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › <a href="/bai-viet/">Bài viết</a> › {{ title }}</nav>
+  {% if chuDe %}<p class="eyebrow">{{ chuDe }}</p>{% endif %}
+  <h1>{{ title }}</h1>
+  <p class="meta">{{ site.fullName }} · Môi giới BĐS, {{ site.license | replace("Chứng chỉ môi giới BĐS: ", "chứng chỉ ") }} · Cập nhật {{ (updated or page.date) | ngayVN }}</p>
+
+  {% if sapo %}<p class="lead">{{ sapo }}</p>{% endif %}
+
+  {% if image %}
+  <figure>
+    <img src="{{ image | src }}" alt="{{ imageAlt or title }}">
+    {% if imageCaption %}<figcaption>{{ imageCaption }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+
+  <div class="content">
+  {{ content | safe }}
+  </div>
+
+  {% if gocNhin %}<div class="view"><small>Góc nhìn của mình</small>{{ gocNhin }}</div>{% endif %}
+
+  {% if faq and faq.length %}
+  <h2>Câu hỏi thường gặp</h2>
+  {% for f in faq %}<details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}
+  {% endif %}
+
+  <section class="cta">
+    <h2>{{ ctaTitle or "Cần tư vấn kỹ hơn?" }}</h2>
+    <p>Nhắn mình khu vực, ngân sách và mục đích mua. Mình gửi thông tin tham khảo và nói rõ điểm cần kiểm tra.</p>
+    <div class="row"><a class="btn btn-gold" href="https://zalo.me/{{ site.zalo }}" target="_blank" rel="noopener">Nhắn Zalo {{ site.phone }}</a><a class="btn btn-line" href="tel:{{ site.zalo }}">Gọi ngay</a></div>
+  </section>
+
+  {%- set others = collections.baiViet | except(page.url) | head(3) %}
+  {% if others.length %}
+  <div class="related">
+    <b>Đọc thêm</b>
+    {% for p in others %}<a href="{{ p.url | cleanUrl }}">{{ p.data.title }}</a>{% endfor %}
+  </div>
+  {% endif %}
+
+  <p class="disc">{% if nguon %}Nguồn: {{ nguon }}. {% endif %}Bài viết chia sẻ thông tin và quan điểm cá nhân, không phải tư vấn đầu tư hay cam kết lợi nhuận. Giá tham khảo có thể thay đổi theo thời điểm.</p>
+</main>
+
+<footer><div class="wrap">© {{ site.fullName }} · huyhoanglongthanh.com · {{ site.phone }} · {{ site.email }}</div></footer>
+<div class="fab"><a class="zalo" href="https://zalo.me/{{ site.zalo }}" target="_blank" rel="noopener">Nhắn Zalo</a><a class="call" href="tel:{{ site.zalo }}">Gọi ngay</a></div>
+</body>
+</html>

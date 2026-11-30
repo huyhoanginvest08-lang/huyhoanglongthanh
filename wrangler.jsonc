@@ -1,0 +1,10 @@
+{
+  // Cloudflare: tên này phải trùng tên Worker đang gắn tên miền huyhoanglongthanh.com
+  "name": "snowy-haze-4e87",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./_site",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

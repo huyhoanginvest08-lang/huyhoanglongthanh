@@ -1,0 +1,12 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://huyhoanglongthanh.com/</loc><lastmod>{{ (collections.baiViet[0].date if collections.baiViet.length else "2026-11-28") | isoDate }}</lastmod></url>
+  <url><loc>https://huyhoanglongthanh.com/bai-viet/</loc><lastmod>{{ (collections.baiViet[0].date if collections.baiViet.length else "2026-11-28") | isoDate }}</lastmod></url>
+{%- for p in collections.baiViet %}
+  <url><loc>{{ p.url | cleanUrl | abs }}</loc><lastmod>{{ (p.data.updated or p.date) | isoDate }}</lastmod></url>
+{%- endfor %}
+</urlset>

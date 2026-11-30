@@ -1,0 +1,306 @@
+---
+permalink: /index.html
+eleventyExcludeFromCollections: true
+---
+{%- set STATUS = { "run": ["Đang khai thác","p-ok"], "build": ["Đang xây dựng","p-warn"], "plan": ["Quy hoạch / đề xuất","p-info"] } -%}
+{%- set LAND_MARK = { "Lấy ý kiến cộng đồng": "p-info", "Đấu giá": "p-ok", "Xin chủ trương": "p-warn" } -%}
+{%- set SALE_MARK = { "Phù hợp": "p-ok", "Cần thẩm định": "p-warn", "Thận trọng": "p-bad" } -%}
+{%- macro photos(list, name, credit) -%}
+{%- if list and list.length -%}
+<figure class="card-photo"><div class="strip" tabindex="0" aria-label="Ảnh {{ name }}">
+{%- for p in list %}<img src="{{ p | src }}" alt="{{ name }}{% if list.length > 1 %} – ảnh {{ loop.index }}{% endif %}" loading="lazy">{% endfor -%}
+</div><figcaption>{{ credit }}{% if list.length > 1 %} · Vuốt ngang để xem {{ list.length }} ảnh{% endif %}</figcaption></figure>
+{%- endif -%}
+{%- endmacro -%}
+<!doctype html>
+<html lang="vi">
+<head>
+{% include "partials/head.njk" %}
+<title>Giá đất Long Thành, nhà phố Long Thành | {{ site.fullName }}</title>
+<meta name="description" content="Cập nhật giá đất Long Thành, nhà phố Long Thành, đất nền và dự án quanh sân bay Long Thành – Nhơn Trạch. Môi giới {{ site.fullName }}, {{ site.license | lower }}. Zalo {{ site.phone }}.">
+<link rel="canonical" href="https://huyhoanglongthanh.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://huyhoanglongthanh.com/">
+<meta property="og:title" content="Giá đất Long Thành, nhà phố Long Thành | {{ site.fullName }}">
+<meta property="og:description" content="Hạ tầng sân bay Long Thành, quỹ đất, dự án và đất dân, kèm nhận định riêng và nguồn rõ ràng.">
+<meta property="og:image" content="https://huyhoanglongthanh.com/images/an-thuan-1.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"RealEstateAgent","name":{{ (site.fullName + " – Bất động sản Long Thành") | jsonScript | safe }},"url":"https://huyhoanglongthanh.com/","telephone":{{ ("+84" + site.zalo.slice(1)) | jsonScript | safe }},"email":{{ site.email | jsonScript | safe }},"image":"https://huyhoanglongthanh.com/images/an-thuan-1.jpg","areaServed":["Long Thành","Nhơn Trạch","Đồng Nai"],"description":"Môi giới bất động sản chuyên giá đất Long Thành, nhà phố Long Thành, đất nền và quỹ đất dự án quanh sân bay Long Thành."}
+</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><span>{{ site.short }}</span> · {{ site.brandName }}</a>
+    <ul>
+      <li><a href="#nguyen-tac">Nguyên tắc</a></li>
+      <li><a href="#ha-tang">Hạ tầng</a></li>
+      <li><a href="#quy-dat">Quỹ đất</a></li>
+      <li><a href="#dang-ban">Đang bán</a></li>
+      <li><a href="#goc-nhin">Bài viết</a></li>
+      <li><a href="#cong-cu">Chấm điểm</a></li>
+      <li><a href="#lien-he">Liên hệ</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Đổi giao diện sáng tối">◐</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Bất động sản Long Thành · Nhơn Trạch</div>
+        <h1>Giá đất Long Thành, nhà phố Long Thành: <em>nhìn đúng</em> trước khi xuống tiền.</h1>
+        <p class="lead">Mình theo sát giá đất Long Thành, nhà phố, quỹ đất và hạ tầng vùng sân bay từ góc nhìn của người làm dự án và người môi giới. Mọi thông tin ở đây ghi rõ nguồn, nêu cả rủi ro, và có nhận định riêng để bạn tham khảo.</p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="#ha-tang">Xem bản đồ hạ tầng</a>
+          <a class="btn btn-line" href="#lien-he">Trao đổi trực tiếp</a>
+        </div>
+      </div>
+      <aside class="profile" aria-label="Giới thiệu tác giả">
+        <div class="avatar">{{ site.initials }}</div>
+        <div>
+          <h3>{{ site.fullName }}</h3>
+          <div class="role">{{ site.role }}</div>
+        </div>
+        <div class="tag" style="justify-self:start;color:var(--gold);border-color:var(--gold)">{{ site.license }}</div>
+        <div class="tags">
+          <span class="tag">Quỹ đất dự án</span><span class="tag">Đất nền</span><span class="tag">Nhà phố</span><span class="tag">Pháp lý</span>
+        </div>
+      </aside>
+    </div>
+    {%- if site.statYears or site.statProjects or site.statClients or site.statDecline %}
+    <div class="stats">
+      {% if site.statYears %}<div class="stat"><b>{{ site.statYears }}</b><span>năm theo dõi thị trường khu vực</span></div>{% endif %}
+      {% if site.statProjects %}<div class="stat"><b>{{ site.statProjects }}</b><span>dự án và khu đất đã khảo sát</span></div>{% endif %}
+      {% if site.statClients %}<div class="stat"><b>{{ site.statClients }}</b><span>khách đã tư vấn</span></div>{% endif %}
+      {% if site.statDecline %}<div class="stat"><b>{{ site.statDecline }}</b><span>hồ sơ mình khuyên khách không mua</span></div>{% endif %}
+    </div>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="band" id="nguyen-tac">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Cách mình làm việc</div>
+      <h2>Bốn nguyên tắc để bạn tin được những gì đọc ở đây</h2>
+      <p>Uy tín trong nghề này đến từ việc dám nói điều khách chưa muốn nghe. Đây là chuẩn mình tự đặt cho mọi bài chia sẻ.</p>
+    </div>
+    <div class="principles">
+      <div class="principle"><span class="mark">Pháp lý trước</span><h3>Kiểm tra giấy tờ trước giá</h3><p>Quy hoạch, sổ, tranh chấp, thế chấp. Chưa rõ pháp lý thì mình không đưa vào danh sách giới thiệu.</p></div>
+      <div class="principle"><span class="mark">Nói cả rủi ro</span><h3>Mỗi cơ hội đi kèm điều cần lo</h3><p>Thanh khoản, tiến độ hạ tầng, vay vốn. Rủi ro được ghi ngay cạnh tiềm năng, không để cuối trang.</p></div>
+      <div class="principle"><span class="mark">Không hứa lãi</span><h3>Không cam kết lợi nhuận</h3><p>Mình chia sẻ dữ kiện và nhận định. Quyết định mua bán và rủi ro tài chính là của người xuống tiền.</p></div>
+      <div class="principle"><span class="mark">Có nguồn</span><h3>Số liệu dẫn từ văn bản chính thức</h3><p>Quyết định phê duyệt, thông cáo của cơ quan nhà nước, chủ đầu tư. Có ngày cập nhật ở từng mục.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ha-tang" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Hạ tầng khu vực</div>
+      <h2>Trục kết nối đang định hình giá trị Long Thành và Nhơn Trạch</h2>
+      <p>Sơ đồ dưới đây giúp hình dung các tuyến chính. Bên dưới là từng hạng mục kèm trạng thái và nhận định của mình.</p>
+    </div>
+
+    <div class="map-card">
+      <div class="map-box">
+        <svg viewBox="0 0 720 440" role="img" aria-label="Sơ đồ minh họa các tuyến giao thông chính quanh Long Thành và Nhơn Trạch">
+          <rect x="0" y="0" width="720" height="440" rx="10" fill="var(--info-bg)"/>
+          <path d="M0 300 C120 270 190 330 300 300 S470 240 560 270 S680 330 720 320 L720 440 L0 440Z" fill="var(--bg)" opacity=".7"/>
+          <path d="M70 130 C160 170 210 200 270 235 S400 300 470 340" fill="none" stroke="var(--accent)" stroke-opacity=".28" stroke-width="16" stroke-linecap="round"/>
+          <text x="196" y="288" font-size="11" fill="var(--muted)" style="fill:var(--muted)" transform="rotate(28 196 288)">sông Đồng Nai</text>
+          <path d="M60 110 C110 70 220 60 330 100 S470 150 500 160" fill="none" stroke="var(--muted)" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+          <path d="M80 160 C170 170 270 180 360 190 S520 175 650 120" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M60 250 C150 280 240 300 330 250 S370 215 372 200" fill="none" stroke="var(--accent)" stroke-width="4" stroke-dasharray="10 7" stroke-linecap="round"/>
+          <path d="M390 90 C410 150 440 190 470 235 S560 340 610 400" fill="none" stroke="var(--accent)" stroke-width="4" stroke-dasharray="10 7" stroke-linecap="round"/>
+          <path d="M290 330 C320 300 350 260 362 215" fill="none" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/>
+          <g>
+            <circle cx="80" cy="160" r="7" fill="var(--ink)"/><text x="94" y="150" font-size="14" font-weight="700">TP.HCM</text>
+            <circle cx="390" cy="90" r="6" fill="var(--ink)"/><text x="402" y="86" font-size="13" font-weight="600">Biên Hòa</text>
+            <circle cx="362" cy="210" r="9" fill="var(--accent)" stroke="var(--surface)" stroke-width="3"/><text x="300" y="196" font-size="14" font-weight="800">Long Thành</text>
+            <rect x="436" y="190" width="18" height="18" rx="3" fill="var(--ok)"/><text x="460" y="204" font-size="13" font-weight="700">Sân bay Long Thành</text>
+            <circle cx="296" cy="332" r="9" fill="var(--accent)" stroke="var(--surface)" stroke-width="3"/><text x="170" y="352" font-size="14" font-weight="800">Nhơn Trạch</text>
+            <circle cx="650" cy="120" r="6" fill="var(--ink)"/><text x="580" y="108" font-size="13" font-weight="600">Dầu Giây</text>
+            <circle cx="610" cy="400" r="6" fill="var(--ink)"/><text x="540" y="422" font-size="13" font-weight="600">Vũng Tàu</text>
+          </g>
+        </svg>
+      </div>
+      <div class="map-legend">
+        <h3>Chú giải</h3>
+        <div class="lg"><i></i><span>Cao tốc đang khai thác</span></div>
+        <div class="lg"><i class="d"></i><span>Cao tốc đang xây hoặc chuẩn bị</span></div>
+        <div class="lg"><i class="t"></i><span>Đường trục nối vùng</span></div>
+        <div class="lg"><i class="b" style="border-top-style:dotted"></i><span>Vành đai (đang triển khai)</span></div>
+        <p class="note">Sơ đồ minh họa vị trí tương đối, không theo tỷ lệ và không phải bản đồ quy hoạch. Tra cứu quy hoạch chính thức tại cơ quan có thẩm quyền.</p>
+      </div>
+    </div>
+
+    <div class="milestone">
+      <div><b>00h ngày 24/12/2026</b><br><span>Mốc mở cửa khai thác thương mại sân bay Long Thành (theo công bố của ACV)</span></div>
+      <div><b>01/10/2026</b><br><span>Cao tốc Bến Lức – Long Thành đưa vào khai thác</span></div>
+      <div><b>Tháng 12/2026</b><br><span>Mục tiêu cơ bản xong mở rộng cao tốc TP.HCM – Long Thành – Dầu Giây</span></div>
+    </div>
+    <div class="filters" data-target="#infraList" data-labels='{"run":"Đang khai thác","build":"Đang xây dựng","plan":"Quy hoạch / đề xuất"}' role="group" aria-label="Lọc theo trạng thái"></div>
+    <div class="infra" id="infraList">
+      {%- for x in hatang.items %}
+      {%- set s = STATUS[x.status] or ["Đang cập nhật","p-info"] %}
+      <div class="infra-row" data-key="{{ x.status }}">
+        <div><div class="grp">{{ x.group }}</div><h3>{{ x.name }}</h3><div class="meta">{{ x.meta }}</div>
+          {%- if x.photo %}<figure class="photo"><img src="{{ x.photo | src }}" alt="{{ x.name }}" loading="lazy"><figcaption>{{ x.credit }}</figcaption></figure>{% endif %}</div>
+        <div><span class="pill {{ s[1] }}">{{ s[0] }}</span><div class="note" style="margin-top:8px">{% if x.url %}<a href="{{ x.url }}" target="_blank" rel="noopener">Nguồn</a>: {% endif %}{{ x.date }}</div></div>
+        <div class="view"><small>Nhận định của mình</small>{{ x.view }}</div>
+      </div>
+      {%- endfor %}
+    </div>
+    <p class="note" style="margin-top:14px">Thông tin tổng hợp từ báo chí, mỗi mục có dẫn nguồn. Mốc tiến độ có thể thay đổi, nên hãy theo dõi công bố mới nhất của ACV và Bộ Xây dựng.</p>
+  </div>
+</section>
+
+<section class="band" id="quy-dat">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Quỹ đất làm dự án</div>
+      <h2>Những quỹ đất mình đang theo dõi cho nhà phát triển</h2>
+      <p>Dành cho chủ đầu tư và nhà đầu tư tổ chức cần tìm quỹ đất. Mỗi quỹ đất được đánh giá theo cùng một bộ tiêu chí để so sánh công bằng.</p>
+    </div>
+    <div class="filters" data-target="#landList" role="group" aria-label="Lọc theo khu vực"></div>
+    <div class="cards" id="landList">
+      {%- for x in quydat.items %}
+      <article class="card" data-key="{{ x.area }}">
+        {%- if x.video %}
+        <figure class="card-photo"><video controls playsinline preload="metadata"{% if x.poster %} poster="{{ x.poster | src }}"{% endif %}><source src="{{ x.video | src }}" type="video/mp4"></video><figcaption>{{ x.credit }}</figcaption></figure>
+        {%- else %}{{ photos(x.photos, x.name, x.credit) }}{% endif %}
+        <div class="card-top"><div><h3>{{ x.name }}</h3><div class="where">{{ x.area }}</div></div></div>
+        <dl class="kv">
+          {% if x.size %}<div><dt>Diện tích</dt><dd>{{ x.size }}</dd></div>{% endif %}
+          {% if x.access %}<div><dt>Vị trí</dt><dd>{{ x.access }}</dd></div>{% endif %}
+          {% if x.seg %}<div><dt>Chức năng</dt><dd>{{ x.seg }}</dd></div>{% endif %}
+          {% if x.legal %}<div><dt>Tình trạng</dt><dd>{{ x.legal }}</dd></div>{% endif %}
+          {% if x.value %}<div><dt>Giá trị</dt><dd>{{ x.value }}</dd></div>{% endif %}
+        </dl>
+        {% if x.mark %}<div><span class="pill {{ LAND_MARK[x.mark] or 'p-info' }}">{{ x.mark }}</span></div>{% endif %}
+        {% if x.view %}<div class="take"><small>Nhận định của mình</small>{{ x.view }}</div>{% endif %}
+      </article>
+      {%- endfor %}
+    </div>
+    <div class="land-note">Giá trị đấu giá quy đổi ra m² là giá đất thô, chưa gồm chi phí giải phóng mặt bằng, hạ tầng và nghĩa vụ tài chính. Thông tin quỹ đất thay đổi theo từng giai đoạn thủ tục, vui lòng liên hệ để nhận cập nhật mới nhất.</div>
+  </div>
+</section>
+
+<section class="band" id="dang-ban" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Đang bán trên thị trường</div>
+      <h2>Đất nền, nhà phố Long Thành và dự án lân cận đang bán</h2>
+      <p>Mỗi loại sản phẩm có rủi ro khác nhau. Mình đánh giá từng loại theo đúng bản chất của nó.</p>
+    </div>
+    <div class="filters" data-target="#saleList" role="group" aria-label="Lọc theo loại sản phẩm"></div>
+    <div class="cards" id="saleList">
+      {%- for x in duan.items %}
+      <article class="card" data-key="{{ x.type }}">
+        {{ photos(x.photos, x.name, x.credit) }}
+        <div class="card-top"><div><h3>{{ x.name }}</h3><div class="where">{{ x.area }}</div></div></div>
+        <dl class="kv">
+          {% if x.product %}<div><dt>Sản phẩm</dt><dd>{{ x.product }}</dd></div>{% endif %}
+          {% if x.dev %}<div><dt>Chủ đầu tư</dt><dd>{{ x.dev }}</dd></div>{% endif %}
+          {% if x.progress %}<div><dt>Tiến độ</dt><dd>{{ x.progress }}</dd></div>{% endif %}
+          {% if x.price %}<div><dt>Giá tham khảo</dt><dd>{{ x.price }}</dd></div>{% endif %}
+          {% if x.legal %}<div><dt>Pháp lý</dt><dd>{{ x.legal }}</dd></div>{% endif %}
+        </dl>
+        {% if x.mark %}<div><span class="pill {{ SALE_MARK[x.mark] or 'p-info' }}">{{ x.mark }}</span></div>{% endif %}
+        {% if x.view %}<div class="take"><small>Nhận định của mình</small>{{ x.view }}</div>{% endif %}
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band" id="goc-nhin">
+  <div class="wrap">
+    <div class="views">
+      <div>
+        <div class="eyebrow" style="margin-bottom:16px">Góc nhìn cá nhân</div>
+        <blockquote class="quote">
+          Hạ tầng tốt không tự biến mọi lô đất thành khoản đầu tư tốt. Giá đã đi trước kỳ vọng ở nhiều nơi, và người mua cần biết mình đang trả tiền cho thực tế hay cho câu chuyện.
+          <cite>Nhận định của {{ site.fullName }}</cite>
+        </blockquote>
+      </div>
+      <div class="posts" id="posts">
+        {%- for p in collections.baiViet | head(6) %}
+        <article class="post"><div class="date">{{ p.date | ngayVN }}</div><h3><a href="{{ p.url | cleanUrl }}">{{ p.data.title }}</a></h3>{% if p.data.description %}<p>{{ p.data.description }}</p>{% endif %}<a class="read" href="{{ p.url | cleanUrl }}">Đọc bài</a></article>
+        {%- endfor %}
+        <a class="read" href="/bai-viet/" style="padding-top:16px;display:inline-block">Xem tất cả bài viết</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="cong-cu" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Công cụ cho người mua</div>
+      <h2>Chấm điểm nhanh một lô đất trước khi đặt cọc</h2>
+      <p>Tích vào những điều bạn đã xác minh được bằng giấy tờ hoặc kiểm tra thực tế. Điểm thấp nghĩa là cần làm thêm bài tập, không phải kết luận cuối.</p>
+    </div>
+    <div class="tool">
+      <div class="checks" id="checks"></div>
+      <aside class="score" aria-live="polite">
+        <div class="num"><span id="scoreNum">0</span><small> / 8</small></div>
+        <div class="meter"><i id="meter"></i></div>
+        <div class="verdict" id="verdict">Chưa kiểm tra gì</div>
+        <p id="verdictText">Bắt đầu từ pháp lý và quy hoạch. Hai mục này loại bỏ phần lớn rủi ro nặng.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="lien-he">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <div class="eyebrow" style="color:var(--gold)">Liên hệ</div>
+        <h2 style="margin-top:12px">Cần thông tin kỹ hơn về một khu đất hay một dự án?</h2>
+        <p class="sub">Nhắn mình nhu cầu và ngân sách. Mình sẽ nói thẳng điểm nên xem và điểm cần tránh, kể cả khi đó là lời khuyên không mua.</p>
+        <div class="cta-row" style="margin-top:24px">
+          <a class="btn btn-gold" href="https://zalo.me/{{ site.zalo }}" target="_blank" rel="noopener">Nhắn Zalo</a>
+          <a class="btn btn-line" href="tel:{{ site.zalo }}">Gọi {{ site.phone }}</a>
+        </div>
+        <div class="ways">
+          <div class="way"><div><small>Điện thoại / Zalo</small><b>{{ site.phone }}</b></div><button class="copy" type="button" data-copy="phone">Sao chép</button></div>
+          <div class="way"><div><small>Email</small><b>{{ site.email }}</b></div><button class="copy" type="button" data-copy="email">Sao chép</button></div>
+        </div>
+      </div>
+      <form id="leadForm" novalidate>
+        <label for="fName">Họ tên<input type="text" id="fName" placeholder="Nguyễn Văn A"></label>
+        <label for="fNeed">Bạn quan tâm<select id="fNeed">
+          <option>Đất nền / đất dân</option><option>Nhà phố</option><option>Dự án đang bán</option><option>Tìm quỹ đất làm dự án</option><option>Khác</option></select></label>
+        <label for="fBudget">Ngân sách dự kiến<input type="text" id="fBudget" placeholder="Ví dụ: 2 đến 3 tỷ"></label>
+        <label for="fNote">Ghi chú<textarea id="fNote" placeholder="Khu vực, mục đích mua để ở hay đầu tư, thời gian dự kiến"></textarea></label>
+        <button class="btn btn-gold" type="submit">Soạn tin nhắn gửi Zalo</button>
+        <div class="out" id="out">Trang này không lưu thông tin của bạn. Nút trên chỉ soạn sẵn nội dung để bạn sao chép và gửi qua Zalo hoặc email.</div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="fab">
+  <a class="zalo" href="https://zalo.me/{{ site.zalo }}" target="_blank" rel="noopener">Nhắn Zalo</a>
+  <a class="call" href="tel:{{ site.zalo }}">Gọi ngay</a>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><b>{{ site.fullName }}</b> · {{ site.role }} · {{ site.license }}</div>
+    <div>Nội dung trên trang mang tính chia sẻ thông tin và quan điểm cá nhân, không phải tư vấn đầu tư hay cam kết lợi nhuận. Người đọc cần tự xác minh pháp lý, quy hoạch và chịu trách nhiệm với quyết định của mình.</div>
+  </div>
+</footer>
+<script>window.SITE_PROFILE={{ {"fullName": site.fullName, "phone": site.phone, "email": site.email} | jsonScript | safe }};</script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

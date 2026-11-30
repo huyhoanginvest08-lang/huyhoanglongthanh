@@ -1,0 +1,65 @@
+{
+  "items": [
+    {
+      "real": true,
+      "name": "Quỹ đất 53 ha Phước An",
+      "area": "Nhơn Trạch",
+      "size": "53 ha",
+      "seg": "Đang cập nhật",
+      "access": "Khu vực Phước An, Nhơn Trạch, nằm cạnh đường 25C",
+      "legal": "Đang lấy ý kiến cộng đồng",
+      "value": "",
+      "credit": "Sơ đồ vị trí khu đất trên nền quy hoạch. Nguồn ảnh: Long Thành Property",
+      "view": "Lấy ý kiến cộng đồng nghĩa là quy hoạch chưa được phê duyệt và vẫn có thể điều chỉnh. Đây là giai đoạn nên theo dõi để biết chức năng sử dụng đất cuối cùng, chưa phải lúc định giá.",
+      "mark": "Lấy ý kiến cộng đồng",
+      "photos": [
+        "images/quy-dat-phuoc-an-25c.jpg"
+      ]
+    },
+    {
+      "real": true,
+      "name": "Quỹ đất 55 ha đấu giá cạnh ĐT 769",
+      "area": "Long Thành",
+      "size": "55 ha",
+      "seg": "Thuộc cụm khu đô thị thương mại dịch vụ Long Thành",
+      "access": "Cạnh ĐT 769, gần Khu tái định cư sân bay Lộc An và Khu công nghiệp Lộc An – Bình Sơn",
+      "legal": "Chuẩn bị đấu giá. Ngày 29/10/2026 đã lựa chọn tổ chức đấu giá",
+      "value": "Giá khởi điểm 2.120,16 tỷ đồng (≈ 38,5 tỷ/ha, khoảng 3,85 triệu/m² đất thô)",
+      "credit": "Sơ đồ các khu đất đấu giá khu đô thị thương mại dịch vụ Long Thành. Nguồn ảnh: Long Thành Property",
+      "view": "Quỹ đất nhỏ nhất trong cụm đấu giá khu đô thị thương mại dịch vụ Long Thành, quy mô vừa với nhà phát triển tầm trung. Mức giá trên mỗi m² là giá đất thô, chưa gồm chi phí hạ tầng và nghĩa vụ tài chính khác. Giá trúng đấu giá sẽ là mốc tham chiếu cho đất quanh ĐT 769.",
+      "mark": "Đấu giá",
+      "photos": [
+        "images/quy-dat-dau-gia-long-thanh.jpg"
+      ]
+    },
+    {
+      "real": true,
+      "name": "Quỹ đất 325 ha đấu giá",
+      "area": "Long Thành",
+      "size": "325 ha",
+      "seg": "Đang cập nhật",
+      "access": "Long Thành",
+      "legal": "Đưa ra đấu giá",
+      "value": "Hơn 11.000 tỷ đồng (≈ 34 tỷ/ha, khoảng 3,4 triệu/m² đất thô)",
+      "view": "Quy mô khu đô thị lớn, chỉ phù hợp tập đoàn có năng lực vốn mạnh. Khi có kết quả đấu giá, tên nhà đầu tư trúng và tiến độ triển khai sẽ ảnh hưởng trực tiếp tới giá đất dân quanh khu.",
+      "mark": "Đấu giá",
+      "photos": []
+    },
+    {
+      "real": true,
+      "name": "Quỹ đất 1,6 ha và 2,5 ha mặt tiền QL51",
+      "area": "Long Thành",
+      "size": "1,6 ha và 2,5 ha",
+      "seg": "Khách sạn, thương mại khoảng 40 tầng",
+      "access": "Mặt tiền Quốc lộ 51, hai bên giao lộ với đường 25B, hướng về cổng sân bay qua đường 25C",
+      "legal": "Đang xin chủ trương đầu tư",
+      "value": "",
+      "video": "images/quy-dat-ql51.mp4",
+      "poster": "images/quy-dat-ql51-poster.jpg",
+      "credit": "Video vị trí: Huy Hoàng Long Thành",
+      "view": "Vị trí trên trục vào sân bay hợp với khách sạn và thương mại. Điểm cần kiểm tra là giới hạn chiều cao tĩnh không quanh sân bay, vì công trình 40 tầng phải được cơ quan hàng không chấp thuận.",
+      "mark": "Xin chủ trương",
+      "photos": []
+    }
+  ]
+}

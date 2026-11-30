@@ -1,0 +1,65 @@
+{
+  "items": [
+    {
+      "name": "Chung cư Fiato Airport City",
+      "type": "Dự án",
+      "area": "Nhơn Trạch · mặt tiền đường 25B (Tôn Đức Thắng)",
+      "product": "Căn hộ chung cư",
+      "dev": "Thang Long Real Group",
+      "progress": "Theo ảnh chủ đầu tư công bố: tòa nhà đã lên hoàn thiện mặt ngoài, hồ bơi vô cực tầng thượng đang hoàn thiện, trường mầm non trong khu đang thi công kết cấu.",
+      "price": "Căn 1 phòng ngủ 53 m²: trung bình khoảng 2,2 tỷ (≈ 41,5 triệu/m²)",
+      "legal": "Đang cập nhật",
+      "view": "Lợi thế là nằm ngay trục 25B, tuyến nối Nhơn Trạch với Vành đai 3 và hướng về sân bay. Trước khi xuống tiền, cần xem giấy phép xây dựng, văn bản đủ điều kiện bán nhà ở hình thành trong tương lai và bảo lãnh ngân hàng.",
+      "mark": "Cần thẩm định",
+      "credit": "Ảnh: Thang Long Real Group (chủ đầu tư)",
+      "photos": [
+        "images/fiato-tien-do.jpg"
+      ]
+    },
+    {
+      "name": "Nhà phố Thăng Long Home",
+      "type": "Dự án",
+      "area": "Nhơn Trạch · mặt tiền đường 25B (Tôn Đức Thắng)",
+      "product": "Nhà phố liền kề",
+      "dev": "Thang Long Real Group",
+      "progress": "Khu nhà phố đã xây dựng, có cây xanh và đường nội khu, nhiều căn đã có người ở (theo ảnh flycam của chủ đầu tư).",
+      "price": "Trung bình khoảng 5,5 tỷ/căn",
+      "legal": "Đang cập nhật",
+      "view": "Hợp với người mua để ở hoặc kinh doanh nhỏ vì khu đã hình thành. Nên so giá căn mặt tiền 25B với căn trong nội khu, và hỏi tình trạng sổ của từng căn.",
+      "mark": "Phù hợp",
+      "credit": "Ảnh: Thang Long Real Group (chủ đầu tư)",
+      "photos": [
+        "images/fiato-toan-canh.jpg"
+      ]
+    },
+    {
+      "name": "Khu đất nền Richland",
+      "type": "Dự án",
+      "area": "Nhơn Trạch · mặt tiền đường 25B (Tôn Đức Thắng)",
+      "product": "Đất nền 100 m²/nền",
+      "dev": "Đang cập nhật",
+      "progress": "Đang cập nhật",
+      "price": "Trung bình khoảng 3 tỷ/nền 100 m² (≈ 30 triệu/m²)",
+      "legal": "Đang cập nhật",
+      "view": "Đất nền mặt tiền trục chính thường có thanh khoản tốt hơn đất sâu trong khu. Cần kiểm tra lô đã có sổ riêng chưa, hạ tầng điện nước đã bàn giao chưa, và quy định xây dựng của khu.",
+      "mark": "Cần thẩm định",
+      "photos": []
+    },
+    {
+      "name": "Khu dân cư An Thuận",
+      "type": "Đất dân",
+      "area": "Long Thành",
+      "product": "Đất nền 90–100 m²/nền",
+      "progress": "Hạ tầng nội khu đã hoàn thiện: đường nhựa, vỉa hè, cây xanh, đèn chiếu sáng. Đã có nhà dân xây rải rác, mật độ còn thưa (theo ảnh flycam).",
+      "price": "2–4 tỷ/nền, tương đương khoảng 20–44 triệu/m² tùy vị trí lô",
+      "legal": "Đang cập nhật",
+      "view": "Biên độ giá rộng vì phụ thuộc vị trí lô: mặt đường chính, góc, hay đường nội bộ. Hạ tầng đã xong nên rủi ro thi công thấp. Điểm cần cân nhắc là dân cư còn thưa, nên mua để ở hoặc cho thuê ngay sẽ chưa thuận lợi. Cần kiểm tra sổ riêng từng lô và quy định xây dựng của khu.",
+      "mark": "Phù hợp",
+      "photos": [
+        "images/an-thuan-1.jpg",
+        "images/an-thuan-2.jpg"
+      ],
+      "credit": "Ảnh flycam KDC An Thuận"
+    }
+  ]
+}

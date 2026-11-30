@@ -1,0 +1,41 @@
+---
+permalink: /bai-viet/index.html
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<html lang="vi">
+<head>
+{% include "partials/head.njk" %}
+<title>Bài viết về giá đất Long Thành, nhà phố Long Thành | {{ site.fullName }}</title>
+<meta name="description" content="Tất cả bài viết về giá đất Long Thành, nhà phố Long Thành, hạ tầng sân bay và quỹ đất khu vực Long Thành – Nhơn Trạch của {{ site.fullName }}.">
+<link rel="canonical" href="https://huyhoanglongthanh.com/bai-viet/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bài viết về giá đất Long Thành, nhà phố Long Thành">
+<meta property="og:url" content="https://huyhoanglongthanh.com/bai-viet/">
+<meta property="og:image" content="https://huyhoanglongthanh.com/images/an-thuan-1.jpg">
+<link rel="stylesheet" href="/assets/article.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/"><span>{{ site.short }}</span> · {{ site.fullName }}</a><a class="back" href="/#lien-he">Liên hệ</a></div></header>
+<main class="wrap article">
+  <nav class="crumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a> › Bài viết</nav>
+  <p class="eyebrow">Góc nhìn · Long Thành – Nhơn Trạch</p>
+  <h1>Bài viết về giá đất và nhà phố Long Thành</h1>
+  <p class="lead">Phân tích giá đất, nhà phố, hạ tầng và quỹ đất quanh sân bay Long Thành. Mỗi bài có số liệu, nguồn và nhận định riêng.</p>
+  <div class="list">
+    {%- for p in collections.baiViet %}
+    <article class="item">
+      {% if p.data.image %}<a class="thumb" href="{{ p.url | cleanUrl }}" tabindex="-1" aria-hidden="true"><img src="{{ p.data.image | src }}" alt="" loading="lazy"></a>{% endif %}
+      <div>
+        <div class="date">{{ p.date | ngayVN }}{% if p.data.chuDe %} · {{ p.data.chuDe }}{% endif %}</div>
+        <h2><a href="{{ p.url | cleanUrl }}">{{ p.data.title }}</a></h2>
+        {% if p.data.description %}<p>{{ p.data.description }}</p>{% endif %}
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</main>
+<footer><div class="wrap">© {{ site.fullName }} · huyhoanglongthanh.com · {{ site.phone }} · {{ site.email }}</div></footer>
+<div class="fab"><a class="zalo" href="https://zalo.me/{{ site.zalo }}" target="_blank" rel="noopener">Nhắn Zalo</a><a class="call" href="tel:{{ site.zalo }}">Gọi ngay</a></div>
+</body>
+</html>

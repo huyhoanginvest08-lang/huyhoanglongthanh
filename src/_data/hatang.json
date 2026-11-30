@@ -1,0 +1,124 @@
+{
+  "items": [
+    {
+      "name": "Cảng hàng không quốc tế Long Thành",
+      "status": "build",
+      "group": "Sân bay",
+      "meta": "Giai đoạn 1 công suất thiết kế 25 triệu hành khách/năm, quy mô cuối cùng dự kiến 100 triệu. Mốc mở cửa khai thác thương mại được xác định từ 00h ngày 24/12/2026. Theo báo cáo ACV tháng 6/2026, ACV cam kết hoàn thành 13 gói thầu xây lắp chính và tiến độ chung khi đó đạt khoảng 77,67%.",
+      "view": "Động lực lớn nhất vùng. Mình quan sát hai điều: tuyến nào thực sự về tới cổng sân bay, và giá đất ven sân bay đã đi trước bao nhiêu so với thực tế khai thác.",
+      "date": "Báo Điện tử Chính phủ 29/06/2026; Báo Xây dựng 23/10/2026",
+      "url": "https://baochinhphu.vn/san-bay-long-thanh-se-hoan-thanh-dua-vao-su-dung-trong-thang-12-2026-102260629150205109.htm",
+      "photo": ""
+    },
+    {
+      "name": "Đường T1 (nối QL51 – nhà ga) và T2 (nối T1 – cao tốc)",
+      "status": "build",
+      "group": "Đường vào sân bay",
+      "meta": "T1 dài khoảng 4,3 km nối sân bay với Quốc lộ 51. T2 dài khoảng 3,5 km nối T1 với cao tốc TP.HCM – Long Thành – Dầu Giây. Hai tuyến trực tiếp vào nhà ga đang ở giai đoạn hoàn thiện cuối.",
+      "view": "Đây là 'cửa ngõ' bắt buộc của mọi hành khách. Đất gần nút T1, T2 và QL51 nhạy với lưu lượng nhất, nhưng cũng dễ bị kẹt xe nhất ở giai đoạn đầu.",
+      "date": "Báo Xây dựng 23/10/2026 (số km theo bài; chưa có % tiến độ)",
+      "url": "https://baoxaydung.vn/mo-thong-mang-luoi-giao-thong-cho-khai-thac-san-bay-long-thanh-192261023115105422.htm",
+      "photo": ""
+    },
+    {
+      "name": "Cao tốc TP.HCM – Long Thành – Dầu Giây (mở rộng)",
+      "status": "build",
+      "group": "Cao tốc",
+      "meta": "Đoạn mở rộng gần 22 km, từ nút Vành đai 2 TP.HCM đến nút giao cao tốc Biên Hòa – Vũng Tàu, quy mô 8 đến 10 làn. Chủ đầu tư phấn đấu cơ bản hoàn thành tháng 12/2026. Cầu Long Thành mới (5 làn) dự kiến hoàn thiện trong năm 2027.",
+      "view": "Tuyến đã quá tải, nên mở rộng là điều kiện để sân bay chạy thông. Cầu Long Thành hoàn thiện sau sân bay nên giai đoạn đầu vẫn có nguy cơ nút thắt.",
+      "date": "Báo Xây dựng 23/10/2026",
+      "url": "https://baoxaydung.vn/mo-thong-mang-luoi-giao-thong-cho-khai-thac-san-bay-long-thanh-192261023115105422.htm",
+      "photo": ""
+    },
+    {
+      "name": "Cao tốc Bến Lức – Long Thành",
+      "status": "run",
+      "group": "Cao tốc",
+      "meta": "Dài gần 58 km, nối miền Tây và TP.HCM với sân bay, đi qua khu vực Nhơn Trạch. Theo Báo Xây dựng, tuyến được đưa vào khai thác từ 01/10/2026.",
+      "view": "Tác động trực tiếp tới Nhơn Trạch, vì rút ngắn đáng kể thời gian từ TP.HCM và miền Tây tới sân bay. Nên xem lại mức giá ở khu gần nút giao sau khi tuyến chạy thật.",
+      "date": "Báo Xây dựng 23/10/2026",
+      "url": "https://baoxaydung.vn/mo-thong-mang-luoi-giao-thong-cho-khai-thac-san-bay-long-thanh-192261023115105422.htm",
+      "photo": ""
+    },
+    {
+      "name": "Cao tốc Biên Hòa – Vũng Tàu",
+      "status": "run",
+      "group": "Cao tốc",
+      "meta": "Dài khoảng 54 km, nối Đồng Nai với Bà Rịa – Vũng Tàu và vùng cảng biển. Theo chú thích ảnh của Báo Xây dựng, tuyến đang khai thác ổn định.",
+      "view": "Nối sân bay với cảng Cái Mép – Thị Vải, nên có lợi thế cho logistics và nhà ở công nhân. Đây là trục vận tải hàng hóa, lợi thế khác với khu ở thuần túy.",
+      "date": "Báo Xây dựng 23/10/2026",
+      "url": "https://baoxaydung.vn/mo-thong-mang-luoi-giao-thong-cho-khai-thac-san-bay-long-thanh-192261023115105422.htm",
+      "photo": ""
+    },
+    {
+      "name": "Vành đai 3 TP.HCM, đoạn đến đường 25B (có cầu Nhơn Trạch)",
+      "status": "run",
+      "group": "Vành đai",
+      "meta": "Đoạn từ cao tốc TP.HCM – Long Thành – Dầu Giây đến đường 25B, gồm cầu Nhơn Trạch, đã đưa vào khai thác. Đây là mắt xích nối Nhơn Trạch với trục Đông Bắc của TP.HCM.",
+      "view": "Cầu Nhơn Trạch thay đổi cách nhìn về khoảng cách của khu này. Nhưng giá trị tập trung ở khu có đường kết nối đúng hướng, không đều cho cả huyện.",
+      "date": "Báo Xây dựng 23/10/2026",
+      "url": "https://baoxaydung.vn/mo-thong-mang-luoi-giao-thong-cho-khai-thac-san-bay-long-thanh-192261023115105422.htm",
+      "photo": ""
+    },
+    {
+      "name": "Vành đai 3 TP.HCM, đoạn còn lại tới nút Bến Lức – Long Thành",
+      "status": "build",
+      "group": "Vành đai",
+      "meta": "Đoạn khoảng 11 km nối đến nút giao cao tốc Bến Lức – Long Thành, dự kiến khai thác quý IV/2026.",
+      "view": "Khi đoạn này thông, vòng khép kín giữa các cao tốc quanh sân bay hoàn chỉnh hơn. Cần theo dõi mốc khai thác thật thay vì mốc kế hoạch.",
+      "date": "Báo Xây dựng 23/10/2026",
+      "url": "https://baoxaydung.vn/mo-thong-mang-luoi-giao-thong-cho-khai-thac-san-bay-long-thanh-192261023115105422.htm",
+      "photo": ""
+    },
+    {
+      "name": "Đường 25B và 25C",
+      "status": "build",
+      "group": "Đường kết nối",
+      "meta": "25B nối khu vực Nhơn Trạch với Long Thành và là điểm cuối đoạn Vành đai 3 đã khai thác. 25C nối với T1, mở hướng tiếp cận sân bay từ phía Bắc và Đông Bắc. Báo cáo của TP.HCM cho biết hai tuyến đang được đẩy nhanh để hoàn thành trong tháng 12/2026.",
+      "view": "Hai tuyến này quyết định Nhơn Trạch tiếp cận sân bay nhanh hay chậm. Nên đo thời gian chạy thực tế khi thông xe, không dựa vào khoảng cách trên bản đồ.",
+      "date": "Báo Xây dựng 23/10/2026; tổng hợp báo chí (cần đối chiếu mốc)",
+      "url": "https://baoxaydung.vn/mo-thong-mang-luoi-giao-thong-cho-khai-thac-san-bay-long-thanh-192261023115105422.htm",
+      "photo": ""
+    },
+    {
+      "name": "ĐT 769, ĐT 770B, ĐT 763 và Quốc lộ 51",
+      "status": "plan",
+      "group": "Đường kết nối",
+      "meta": "Các tuyến nối Nhơn Trạch và Long Thành với sân bay và các khu lân cận. Quốc lộ 51 được dự báo chịu áp lực lớn trong giai đoạn đầu khai thác. Chưa có số liệu chiều dài và tiến độ cụ thể trong các nguồn đã đọc.",
+      "view": "Các tuyến tỉnh lộ thường là điểm yếu: nâng cấp chậm hơn cao tốc. Mình sẽ không tính vào giá cho đến khi có mốc thi công rõ.",
+      "date": "Báo Xây dựng 23/10/2026 (chỉ nhắc tên tuyến, cần bổ sung tiến độ)",
+      "url": "https://baoxaydung.vn/mo-thong-mang-luoi-giao-thong-cho-khai-thac-san-bay-long-thanh-192261023115105422.htm",
+      "photo": ""
+    },
+    {
+      "name": "Vành đai 4 TP.HCM",
+      "status": "plan",
+      "group": "Vành đai",
+      "meta": "Khoảng 207 km theo quy hoạch, là định hướng dài hạn của vùng. Chưa có mốc tiến độ trong các nguồn đã đọc.",
+      "view": "Tiềm năng lâu dài. Với đất cách tuyến chưa có mốc giải phóng mặt bằng, mình xếp vào nhóm chờ thêm.",
+      "date": "Báo Xây dựng 23/10/2026",
+      "url": "https://baoxaydung.vn/mo-thong-mang-luoi-giao-thong-cho-khai-thac-san-bay-long-thanh-192261023115105422.htm",
+      "photo": ""
+    },
+    {
+      "name": "Đường sắt và metro kết nối sân bay",
+      "status": "plan",
+      "group": "Đường sắt",
+      "meta": "Đường sắt Thủ Thiêm – Long Thành được báo chí cho biết chưa triển khai xây dựng. Phương án kéo dài metro số 1 và các tuyến đô thị Suối Tiên – Biên Hòa – Long Thành, Tân Sơn Nhất – Long Thành vẫn trong quy hoạch, chưa có mốc hoàn thành.",
+      "view": "Ngày sân bay mở cửa, hành khách chủ yếu đi đường bộ. Đường sắt là kỳ vọng dài hạn, chưa nên tính vào giá đất hôm nay.",
+      "date": "Báo Xây dựng 23/10/2026; CafeF 03/2026",
+      "url": "https://cafef.vn/san-bay-long-thanh-du-kien-khai-thac-6-2026-ha-tang-co-ket-noi-dong-bo-188260303134356375.chn",
+      "photo": ""
+    },
+    {
+      "name": "Cao tốc đô thị Hồ Tràm – sân bay Long Thành",
+      "status": "plan",
+      "group": "Cao tốc",
+      "meta": "Tuyến được kỳ vọng trong tương lai nối vùng biển Hồ Tràm với sân bay. Chưa có số liệu và tiến độ cụ thể.",
+      "view": "Còn xa. Mình chỉ đưa vào danh sách theo dõi, không coi là yếu tố định giá.",
+      "date": "Báo Xây dựng 23/10/2026",
+      "url": "https://baoxaydung.vn/mo-thong-mang-luoi-giao-thong-cho-khai-thac-san-bay-long-thanh-192261023115105422.htm",
+      "photo": ""
+    }
+  ]
+}
